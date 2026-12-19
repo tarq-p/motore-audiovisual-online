@@ -1,0 +1,1 @@
+(window.MD_T=window.MD_T||{})["65_163"]=[["2c88b5793a5a","Tenuta Coppa","r","italian restaurant","+393471549100","http://www.tenutacoppa.it/","","https://www.facebook.com/1605691072978147","Strada provinciale 238 Trani Gravina km26, Ruvo di Puglia",40.99689,16.3756,"Ruvo di Puglia","n",99,"m"]];

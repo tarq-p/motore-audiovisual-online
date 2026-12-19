@@ -1,0 +1,1 @@
+window.MD_META={"release":"2026-12-16.0","tile":0.25,"attivita":11694,"comuni":9,"data":"2026-12-19","esclusi":[],"tipi":{"ristorazione":3086,"estetica":1270,"progettisti":909,"uffici":2202,"negozi":2168,"scuole":422,"hotel":912,"culto":268,"palestre":438,"nautica":19},"dubbie":516,"tiles":["63_164","64_164","64_165","65_163","65_164","65_165","66_164"]};
