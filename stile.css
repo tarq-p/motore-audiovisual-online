@@ -229,3 +229,9 @@ a.lnk:hover{color:var(--wine)}
 .analisi ul{margin:3px 0 0;padding-left:18px;font-size:12.5px}
 .analisi ul.contro li{color:var(--warn)} .analisi ul.manca li{color:var(--mut)}
 .analisi ul.prove li{color:var(--mut);margin-bottom:3px} .analisi ul.prove b{color:var(--ink)}
+
+/* scadenza dei dati, ben visibile in alto */
+.scadenza{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid #c9a84c;background:rgba(201,168,76,.18);color:#f3dc9a}
+.scadenza.giallo{background:#c9a84c;color:#0d1b2a}
+.scadenza.rosso{background:#d64545;border-color:#d64545;color:#fff}
+.scadenza:empty{display:none}

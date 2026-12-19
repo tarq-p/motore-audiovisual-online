@@ -16,7 +16,7 @@
   <div class="logo"><img src="img/logo-nero.png" alt="Audiovisual SI"><span>Motore Audiovisual SI</span></div>
   <h1>Trova chi ha bisogno di audio, video e automazione</h1>
   <p>Uffici e studi, hotel, scuole, palestre, locali, negozi, progettisti, nautica e luoghi di culto tra Andria, Barletta, Trani, Bisceglie, Corato, Ruvo, Molfetta, Canosa e Minervino: ti dico da chi partire e ti preparo il messaggio giusto per ciascuno.</p>
-  <p class="small" style="margin-top:10px;opacity:.85">Zona confermata il 19/12/2026. I tipi di cliente sono una nostra scelta di partenza e il punteggio non è tarato su clienti veri.</p>
+  <div id="scadenza" class="scadenza"></div>
 </div></header>
 
 <div class="wrap">
@@ -155,7 +155,15 @@ const saveCfg = () => save('av_cfg', cfg);
 // ---- dati della zona (dati/, creati da estrai_zona.py)
 const META = window.MD_META || null, COMUNI = window.MD_COMUNI || [];    // [nome, comune, provincia, lat, lon, pop, classe]
 (function(){
-  if(META&&COMUNI.length){ $('datainfo').textContent = 'aggiornamento del '+META.data.split('-').reverse().join('/')+', '+META.attivita.toLocaleString('it-IT')+' attività in '+META.comuni+' comuni'; return; }
+  if(META&&COMUNI.length){
+    $('datainfo').textContent = 'aggiornamento del '+META.data.split('-').reverse().join('/')+', '+META.attivita.toLocaleString('it-IT')+' attività in '+META.comuni+' comuni';
+    // dati in scadenza 20 giorni dopo l'estrazione: avviso negli ultimi 5 giorni e dopo la scadenza (non blocca nulla)
+    const scade = new Date(META.data+'T12:00:00'); scade.setDate(scade.getDate()+20);
+    const oggi = new Date(); oggi.setHours(12,0,0,0); const giorni = Math.round((scade-oggi)/86400000), dataS = scade.toLocaleDateString('it-IT');
+    $('datainfo').textContent += ' · scadenza dati '+dataS;
+    const sc = $('scadenza'); sc.textContent = giorni>=0 ? 'Dati in scadenza il '+dataS+' · fra '+giorni+' giorni' : 'Dati scaduti il '+dataS+' · da rifare'; sc.className = 'scadenza '+(giorni<0?'rosso':giorni<=5?'giallo':'ok');
+    if(giorni<=5) $('datawarn').innerHTML = giorni>=0 ? 'I dati scadono il <b>'+dataS+'</b> (fra '+giorni+' giorni): conviene rifare l\'estrazione.' : 'I dati sono scaduti il <b>'+dataS+'</b>: le attività chiuse o nuove potrebbero non essere aggiornate. Rifai l\'estrazione.';
+    return; }
   $('datawarn').innerHTML = 'Non trovo i dati: serve la cartella <b>dati</b> accanto a index.html. Per rifarli: <code>.venv/bin/python estrai_zona.py</code> (vedi LEGGIMI.md).';
 })();
 $('comunilist').innerHTML = COMUNI.filter(c=>c[0]===c[1]).map(c=>`<option value="${esc(c[0])}">`).join('');
