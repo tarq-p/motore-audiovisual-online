@@ -229,3 +229,13 @@ a.lnk:hover{color:var(--wine)}
 .analisi ul{margin:3px 0 0;padding-left:18px;font-size:12.5px}
 .analisi ul.contro li{color:var(--warn)} .analisi ul.manca li{color:var(--mut)}
 .analisi ul.prove li{color:var(--mut);margin-bottom:3px} .analisi ul.prove b{color:var(--ink)}
+
+/* leggibilita' (19/12): nel tema scuro --wine e' ciano chiaro, quindi su quei fondi il testo deve essere blu notte, non bianco */
+@media (prefers-color-scheme:dark){
+  .score.hi,.prio.hi,.act a.main,.act a.main:hover{color:#0d1b2a}
+  .pills button:not(.ghost):not(.lnk),.listabar button.ghost,button.ghost,.msgbox button.ghost{color:var(--ink)}
+  .pills button[aria-pressed="true"]:not(.ghost):not(.lnk){color:var(--wine)}
+}
+/* testi piccoli pallidi anche nel tema chiaro */
+.small{opacity:1;color:#4a5a6b}
+@media (prefers-color-scheme:dark){ .small{color:#a9b8c8} }
